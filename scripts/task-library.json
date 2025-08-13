@@ -1,0 +1,392 @@
+{
+    "tasks": [
+        {
+            "title": "TS: types/interfaces/narrowing exercises",
+            "steps": [
+                "Write 3 functions using types vs interfaces; prefer readonly where possible",
+                "Refactor one function to use generics and a type guard for narrowing",
+                "Enable strict mode in tsconfig and fix resulting type errors"
+            ],
+            "definitionOfDone": [
+                "tsc passes with no errors",
+                "At least one generic function and one type guard committed",
+                "Short NOTES.md explaining when to use type vs interface"
+            ]
+        },
+        {
+            "title": "Next.js App Router: layouts/metadata",
+            "steps": [
+                "Create app/layout.tsx with semantic landmarks and metadata",
+                "Add app/(marketing)/page.tsx and a dynamic route app/blog/[slug]/page.tsx",
+                "Configure metadata (title/description/openGraph) and a sitemap route"
+            ],
+            "definitionOfDone": [
+                "Layout renders across routes; metadata shows correct title",
+                "Dynamic route works with a mock slug",
+                "sitemap.xml renders with at least two entries"
+            ]
+        },
+        {
+            "title": "React: components, props, state",
+            "steps": [
+                "Build two components: List and ListItem with typed props",
+                "Lift state to parent; pass callbacks down; handle events",
+                "Add a controlled input with useState and validation"
+            ],
+            "definitionOfDone": [
+                "Props are typed; no any",
+                "Events handled and state updates render correctly",
+                "Simple unit test covers a user flow"
+            ]
+        },
+        {
+            "title": "Tailwind: setup + utility-first patterns",
+            "steps": [
+                "Install and configure Tailwind + PostCSS; set up base styles",
+                "Create a responsive header and footer (mobile-first)",
+                "Extract a reusable Button component with variants via classnames"
+            ],
+            "definitionOfDone": [
+                "Lighthouse a11y ≥ 90 on homepage",
+                "Header/footer responsive at 360px and 1280px",
+                "Button variants documented in Story or README"
+            ]
+        },
+        {
+            "title": "Git workflow: branch/PR/README",
+            "steps": [
+                "Create feature branch; commit small logical changes",
+                "Open a PR with a descriptive title/body and checklist",
+                "Write/expand README with local setup and scripts"
+            ],
+            "definitionOfDone": [
+                "PR opened and passing CI",
+                "README has Setup, Scripts, Env sections",
+                "Conventional commits used for two commits"
+            ]
+        },
+        {
+            "title": "HTTP basics: methods/status/headers",
+            "steps": [
+                "Write notes explaining GET/POST/PUT/PATCH/DELETE and idempotency",
+                "Build a tiny fetch wrapper with timeout and JSON parsing",
+                "Handle 4xx/5xx with error objects that include status"
+            ],
+            "definitionOfDone": [
+                "fetch wrapper exported and used in one component",
+                "Unit test simulates 404 and 500 branches",
+                "Notes committed"
+            ]
+        },
+        {
+            "title": "Accessibility pass: landmarks/aria/contrast",
+            "steps": [
+                "Add semantic landmarks: header/main/nav/footer",
+                "Ensure all interactive elements have accessible names",
+                "Run Lighthouse + axe; fix contrast and label issues"
+            ],
+            "definitionOfDone": [
+                "No critical axe violations",
+                "Lighthouse a11y ≥ 95",
+                "Keyboard navigation workable end-to-end"
+            ]
+        },
+        {
+            "title": "SEO: titles/meta/sitemap/OG",
+            "steps": [
+                "Ensure per-page titles/descriptions via Next metadata",
+                "Add open graph and twitter meta tags",
+                "Add robots.txt and sitemap generation"
+            ],
+            "definitionOfDone": [
+                "Meta tags visible in page source",
+                "OG image shows in a preview checker",
+                "sitemap and robots served in dev"
+            ]
+        },
+        {
+            "title": "Env & scripts: pnpm, lint, format",
+            "steps": [
+                "Install pnpm; add scripts for dev/build/test/lint/format",
+                "Configure ESLint (typescript + react) and Prettier",
+                "Add Husky pre-commit hook to lint-staged"
+            ],
+            "definitionOfDone": [
+                "pnpm run lint and format run cleanly",
+                "Pre-commit hook blocks bad commits",
+                "ESLint rules documented in README"
+            ]
+        },
+        {
+            "title": "React forms: RHF + Zod basics",
+            "steps": [
+                "Install react-hook-form + zod; create a simple form",
+                "Define schema with zod and integrate with RHF resolver",
+                "Show error messages and disable submit on invalid"
+            ],
+            "definitionOfDone": [
+                "Form validates client-side with Zod",
+                "Happy-path and error-path tested",
+                "Form submission logs data"
+            ]
+        },
+        {
+            "title": "Render model: server vs client components",
+            "steps": [
+                "Identify two components to render as Server Components",
+                "Convert a stateful UI piece to Client Component with 'use client'",
+                "Measure bundle size before/after with next build"
+            ],
+            "definitionOfDone": [
+                "Server/Client boundaries documented",
+                "No hydration warnings",
+                "Bundle size change noted"
+            ]
+        },
+        {
+            "title": "State management patterns (lift/context)",
+            "steps": [
+                "Refactor to lift state to common ancestor",
+                "Create a context for global app theme/auth state",
+                "Write a custom hook to consume the context"
+            ],
+            "definitionOfDone": [
+                "No prop drilling for theme/auth",
+                "Context has provider + hook with TS types",
+                "One test validates provider default"
+            ]
+        },
+        {
+            "title": "Postgres: tables/keys/indexes overview",
+            "steps": [
+                "Design a Task model (id, title, status, userId, createdAt)",
+                "Write notes on primary/foreign keys and indexes",
+                "Create example SQL for index on (userId, createdAt)"
+            ],
+            "definitionOfDone": [
+                "Schema diagram in NOTES.md",
+                "SQL snippet committed",
+                "Rationale for one index written"
+            ]
+        },
+        {
+            "title": "Prisma: schema + migrations + CRUD",
+            "steps": [
+                "Initialize Prisma; define Task model",
+                "Run migration; generate client; seed two users and tasks",
+                "Implement basic CRUD in a repository module"
+            ],
+            "definitionOfDone": [
+                "prisma/migrations committed",
+                "seed script runnable",
+                "CRUD functions unit-tested"
+            ]
+        },
+        {
+            "title": "API: Next Route Handlers + Zod",
+            "steps": [
+                "Create /api/tasks route with GET/POST",
+                "Validate input with Zod; return proper status codes",
+                "Handle errors with consistent JSON shape {error, details}"
+            ],
+            "definitionOfDone": [
+                "POST rejects invalid payloads with 400",
+                "GET lists tasks for current user only",
+                "Tests cover happy and error paths"
+            ]
+        },
+        {
+            "title": "Auth.js: sessions/OAuth; RBAC basics",
+            "steps": [
+                "Setup Auth.js with credentials or GitHub OAuth",
+                "Persist session; restrict API routes",
+                "Add role field and check RBAC for admin-only route"
+            ],
+            "definitionOfDone": [
+                "Protected page redirects when unauthenticated",
+                "API returns 401/403 correctly",
+                "Admin-only route covered by test"
+            ]
+        },
+        {
+            "title": "Server-side pagination/filtering/sorting",
+            "steps": [
+                "Add query params page/size/sort",
+                "Query DB with Prisma using take/skip/orderBy",
+                "Render links or buttons for pagination"
+            ],
+            "definitionOfDone": [
+                "Page size is clamped; invalid inputs handled",
+                "SQL inspected for index use",
+                "Playwright test covers page navigation"
+            ]
+        },
+        {
+            "title": "File uploads: presigned URLs (Azure Blob)",
+            "steps": [
+                "Create Azure Storage account/container (dev)",
+                "Generate SAS or presigned URL endpoint",
+                "Implement client upload with progress"
+            ],
+            "definitionOfDone": [
+                "Upload works for 5MB file",
+                "Content type set; file accessible (private or via link)",
+                "Errors surfaced to user"
+            ]
+        },
+        {
+            "title": "Testing: Vitest/Jest unit tests",
+            "steps": [
+                "Configure Vitest with tsconfig paths",
+                "Write tests for util and repo modules",
+                "Add coverage threshold to 70%"
+            ],
+            "definitionOfDone": [
+                "vitest passes in CI",
+                "Coverage summary printed",
+                "At least 5 tests added"
+            ]
+        },
+        {
+            "title": "Component tests: React Testing Library",
+            "steps": [
+                "Set up RTL + jsdom",
+                "Test a form: fill, submit, expect validation",
+                "Mock API response and assert render"
+            ],
+            "definitionOfDone": [
+                "Form test covers success and error",
+                "No act warnings",
+                "Snapshots avoided (stateful UI)"
+            ]
+        },
+        {
+            "title": "E2E: Playwright smoke flow",
+            "steps": [
+                "Install Playwright; record a basic login->CRUD flow",
+                "Stabilize selectors; use test ids",
+                "Run headless in CI"
+            ],
+            "definitionOfDone": [
+                "Smoke test is green locally and in CI",
+                "Retries enabled for flakiness",
+                "Screenshots on failure"
+            ]
+        },
+        {
+            "title": "Error handling: retries/timeouts",
+            "steps": [
+                "Wrap fetch with AbortController timeout",
+                "Implement retry with exponential backoff (idempotent ops only)",
+                "Surface user-friendly messages"
+            ],
+            "definitionOfDone": [
+                "Timeout and retry paths covered by tests",
+                "Logs include error code/context",
+                "UX has non-blocking toasts"
+            ]
+        },
+        {
+            "title": "Data validation: Zod schemas",
+            "steps": [
+                "Centralize zod schemas for entities",
+                "Infer types from schemas to TS types",
+                "Validate server inputs and sanitize outputs"
+            ],
+            "definitionOfDone": [
+                "No duplicated types and schemas",
+                "Invalid payloads rejected consistently",
+                "Type inference used in API handlers"
+            ]
+        },
+        {
+            "title": "Seed script + fixtures",
+            "steps": [
+                "Create seeds for users/tasks with realistic data",
+                "Add npm script seed:dev",
+                "Document how to reset DB locally"
+            ],
+            "definitionOfDone": [
+                "Seeding idempotent",
+                "Works on empty DB",
+                "README has reset instructions"
+            ]
+        },
+        {
+            "title": "CI: GitHub Actions build/test",
+            "steps": [
+                "Add node.yml to install deps, lint, test, build",
+                "Cache pnpm store between runs",
+                "Upload Playwright artifacts on failure"
+            ],
+            "definitionOfDone": [
+                "CI green on main and PRs",
+                "Cache hits observed",
+                "Artifacts visible on failed runs"
+            ]
+        },
+        {
+            "title": "Docs: README env/setup/scripts",
+            "steps": [
+                "Add .env.example with descriptions",
+                "Document local dev, test, build, deploy",
+                "Add troubleshooting common errors"
+            ],
+            "definitionOfDone": [
+                "README usable by a new dev",
+                "All scripts documented",
+                "No secrets committed"
+            ]
+        }
+    ],
+    "byTag": {
+        "DSA": {
+            "steps": [
+                "Solve 2 easy + 1 medium on the topic (timed 20/35 mins)",
+                "Write patterns/intuition notes in NOTES.md",
+                "Refactor one solution for clarity and add comments"
+            ],
+            "definitionOfDone": [
+                "All 3 solutions pass",
+                "Notes updated with takeaways",
+                "One solution reviewed next day"
+            ]
+        },
+        "Design": {
+            "steps": [
+                "Read one reference (doc/blog) and summarize key ideas",
+                "Draw a simple diagram (mermaid or hand-drawn) for the topic",
+                "Write risks/trade-offs and 2 design questions"
+            ],
+            "definitionOfDone": [
+                "Notes include diagram + trade-offs",
+                "Two interview Qs prepared",
+                "5-minute verbal explanation rehearsed"
+            ]
+        },
+        "Next.js": {
+            "steps": [
+                "Create/modify one route with App Router",
+                "Add metadata and test SSR vs CSR",
+                "Verify no hydration warnings"
+            ],
+            "definitionOfDone": [
+                "Route works with SSR",
+                "Metadata visible",
+                "No console errors"
+            ]
+        },
+        "React": {
+            "steps": [
+                "Build/refactor one component with typed props",
+                "Add state + event handling",
+                "Write one RTL test"
+            ],
+            "definitionOfDone": [
+                "Props typed strictly",
+                "RTL test passes",
+                "No act warnings"
+            ]
+        }
+    }
+}

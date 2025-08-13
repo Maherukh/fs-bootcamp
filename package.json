@@ -1,0 +1,13 @@
+{
+    "name": "fs-bootcamp-dashboard-tools",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "generate:plan": "node scripts/generate-plan.mjs --start 2025-08-14 --weeks 36 --tasks-per-day 2 --out study-plan-2025-08-14.json",
+        "enrich:plan": "node scripts/enrich-plan.mjs --in study-plan-2025-08-14.json --library scripts/task-library.json --out study-plan-2025-08-14-detailed.json",
+        "issues:create": "node scripts/create-issues-from-plan.mjs --repo maherukh-ajmal/fs-bootcamp-dashboard --plan study-plan-2025-08-14-detailed.json",
+        "prompt:build": "node scripts/build-ai-prompt.mjs --plan study-plan-2025-08-14-detailed.json",
+        "prompt:build-custom": "node scripts/build-ai-prompt.mjs --plan study-plan-2025-08-14-detailed.json"
+    },
+    "dependencies": {}
+}

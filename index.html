@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Full-Stack Study Progress Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header>
+    <h1>Full-Stack Study Progress Dashboard</h1>
+    <p class="subtitle">Plan, track, and finish your bootcamp</p>
+  </header>
+
+  <section class="controls">
+    <div class="form-row">
+      <label for="duration">Duration</label>
+      <select id="duration">
+        <option value="4">4 weeks</option>
+        <option value="8">8 weeks</option>
+        <option value="12">12 weeks</option>
+        <option value="36" selected>36 weeks</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label for="startDate">Start date</label>
+      <input type="date" id="startDate" />
+    </div>
+    <div class="form-row">
+      <label for="dailyHours">Daily study hours</label>
+      <input type="number" id="dailyHours" min="1" max="8" value="2" />
+    </div>
+    <div class="btn-row">
+      <button id="generatePlan">Generate Plan</button>
+      <button id="savePlan">Save</button>
+      <button id="resetPlan" class="danger">Reset</button>
+      <button id="exportPlan">Export JSON</button>
+      <label class="import-label">
+        Import JSON
+        <input type="file" id="importPlan" accept="application/json" />
+      </label>
+    </div>
+  </section>
+
+  <section class="summary">
+    <div class="summary-item">
+      <div class="label">Tasks</div>
+      <div class="value"><span id="completedCount">0</span>/<span id="totalCount">0</span></div>
+    </div>
+    <div class="summary-item">
+      <div class="label">Progress</div>
+      <div class="value"><span id="percentComplete">0</span>%</div>
+    </div>
+    <div class="summary-item">
+      <div class="label">Streak</div>
+      <div class="value"><span id="streakDays">0</span> days</div>
+    </div>
+    <div class="summary-item timer">
+      <div class="label">Pomodoro</div>
+      <div class="value">
+        <span id="timerDisplay">25:00</span>
+        <div class="timer-buttons">
+          <button id="startTimer">Start</button>
+          <button id="pauseTimer">Pause</button>
+          <button id="resetTimer">Reset</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="todaySection" class="today">
+    <h2>Today</h2>
+    <div class="btn-row" style="margin-bottom:10px;">
+      <button id="copyTodayPrompt">Copy AI Prompt (Today)</button>
+    </div>
+    <ul id="todayTasks" class="tasks"></ul>
+  </section>
+
+  <section class="plan">
+    <h2>Plan</h2>
+    <div id="planContainer" class="plan-container"></div>
+  </section>
+
+  <footer>
+    <p>Built to support your learning journey. Auto-saves to your browser.</p>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
